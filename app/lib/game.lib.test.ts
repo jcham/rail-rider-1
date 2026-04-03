@@ -77,4 +77,9 @@ describe('calculatePlayerScores', () => {
     // Cumulative: P0=49+160=209, P1=160+163=323, P2=66+368=434
     expect(scores).toEqual({ 0: 209, 1: 323, 2: 434 })
   })
+
+  it('calculates scores after round 3', () => {
+    const scores = calculatePlayerScores(gameA, 3, 0)
+    expect(scores).toEqual({ 0: 209, 1: 323, 2: 434 })
+  })
 })
