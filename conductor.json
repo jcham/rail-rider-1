@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "setup": "pnpm install",
+    "run": "pnpm nuxi dev --port $CONDUCTOR_PORT & sleep 5 && open -a 'Google Chrome' http://localhost:$CONDUCTOR_PORT && wait"
+  }
+}

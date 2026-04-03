@@ -55,3 +55,12 @@ export type Railroad = z.infer<typeof zRailroad>
 export type RideCounts = z.infer<typeof zRideCounts>
 export type Round = z.infer<typeof zRound>
 export type Game = z.infer<typeof zGame>
+
+const Railroads = [
+  { color: 'crimson' },
+  { color: 'cyan' },
+  { color: 'orange' },
+  { color: 'yellow' },
+  { color: 'magenta' },
+  { color: 'black' },
+] as const
