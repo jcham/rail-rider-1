@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { Game } from "./game.types";
-import { calculatePlayerScores } from "./game.lib";
+import { calculatePlayerScores, calculateScoresOverRounds, calculateRidesOverRounds } from "./game.lib";
 
 const gameA: Game = {
   started_at: new Date('2026-01-01'),
@@ -81,5 +81,31 @@ describe('calculatePlayerScores', () => {
   it('calculates scores after round 3', () => {
     const scores = calculatePlayerScores(gameA, 3, 0)
     expect(scores).toEqual({ 0: 209, 1: 323, 2: 434 })
+  })
+})
+
+describe('calculateScoresOverRounds', () => {
+  it('returns cumulative scores for each round', () => {
+    const scoresOverRounds = calculateScoresOverRounds(gameA)
+    expect(scoresOverRounds).toHaveLength(3)
+    // Each entry should match calling calculatePlayerScores for that round
+    expect(scoresOverRounds[0]).toEqual({ 0: 12, 1: 117, 2: 17 })
+    expect(scoresOverRounds[1]).toEqual({ 0: 49, 1: 160, 2: 66 })
+    expect(scoresOverRounds[2]).toEqual({ 0: 209, 1: 323, 2: 434 })
+  })
+})
+
+describe('calculateRidesOverRounds', () => {
+  it('returns cumulative rides per railroad for each round', () => {
+    const ridesOverRounds = calculateRidesOverRounds(gameA)
+    expect(ridesOverRounds).toHaveLength(3)
+    // Round 0: P0={0:3,1:2}, P1={0:1,1:5}, P2={0:2,1:3,2:1,3:4}
+    expect(ridesOverRounds[0]).toEqual({ 0: 6, 1: 10, 2: 1, 3: 4 })
+    // Round 1: P0={0:1,1:2,2:3}, P1={0:4,1:5,2:6}, P2={0:7,1:8,2:9}
+    // Cumulative: 0:6+12=18, 1:10+15=25, 2:1+18=19, 3:4
+    expect(ridesOverRounds[1]).toEqual({ 0: 18, 1: 25, 2: 19, 3: 4 })
+    // Round 2: P0={0:10,1:11,2:12}, P1={0:13,1:14,2:15}, P2={0:16,1:17,2:18,3:19}
+    // Cumulative: 0:18+39=57, 1:25+42=67, 2:19+45=64, 3:4+19=23
+    expect(ridesOverRounds[2]).toEqual({ 0: 57, 1: 67, 2: 64, 3: 23 })
   })
 })

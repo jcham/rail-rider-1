@@ -5,6 +5,7 @@ const props = defineProps<{
   gameId: string
   currentRoundIdx: ROUND_IDX
   currentPlayerIdx: PLAYER_IDX
+  isTotals?: boolean
 }>()
 
 const nav = useGameNavigation(props.gameId)
@@ -20,10 +21,17 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
       v-for="r in TOTAL_ROUNDS"
       :key="r - 1"
       :to="nav.roundPlayerPath(r - 1, currentPlayerIdx)"
-      :class="['tab', { active: r - 1 === currentRoundIdx }]"
+      :class="['tab', { active: !isTotals && r - 1 === currentRoundIdx }]"
       :data-testid="`round-tab-${r - 1}`"
     >
       {{ ROMAN[r - 1] }}
+    </NuxtLink>
+    <NuxtLink
+      :to="nav.totalsPath()"
+      :class="['tab', 'tab-totals', { active: isTotals }]"
+      data-testid="totals-tab"
+    >
+      TOTALS
     </NuxtLink>
   </nav>
 </template>
@@ -73,5 +81,12 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
   background: var(--board-bg);
   color: var(--text-dark);
   font-weight: 800;
+}
+
+.tab-totals {
+  width: auto;
+  padding: 0 16px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
 }
 </style>

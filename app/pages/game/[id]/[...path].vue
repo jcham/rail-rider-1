@@ -11,8 +11,11 @@ let roundIdx: ROUND_IDX = 0
 let playerIdx: PLAYER_IDX = 0
 let modal: 'game-settings' | 'player-settings' | null = null
 let modalPlayerIdx: PLAYER_IDX = 0
+let view: 'round' | 'totals' = 'round'
 
-if (pathSegments[0] === 'settings') {
+if (pathSegments[0] === 'totals') {
+  view = 'totals'
+} else if (pathSegments[0] === 'settings') {
   modal = 'game-settings'
 } else if (pathSegments[0] === 'player' && pathSegments[2] === 'settings') {
   modal = 'player-settings'
@@ -32,7 +35,7 @@ if (modal) {
     roundIdx = last.roundIdx ?? 0
     playerIdx = last.playerIdx ?? 0
   } catch {}
-} else {
+} else if (view !== 'totals') {
   localStorage.setItem(LAST_KEY, JSON.stringify({ roundIdx, playerIdx }))
   // Redirect to canonical URL if needed
   const canonicalPath = `/game/${gameId}/round/${roundIdx}/player/${playerIdx}`
@@ -132,9 +135,12 @@ function handleUpdateBonuses(pIdx: PLAYER_IDX, bonuses: Bonus[]) {
       :game-id="gameId"
       :current-round-idx="roundIdx"
       :current-player-idx="playerIdx"
+      :is-totals="view === 'totals'"
     />
 
-    <div class="game-body">
+    <TotalsCharts v-if="view === 'totals'" :game="game" />
+
+    <div v-else class="game-body">
       <PlayerList
         :game="game"
         :round-idx="roundIdx"

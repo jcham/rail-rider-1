@@ -8,5 +8,7 @@ export function useGameNavigation(gameId: string) {
       `/game/${gameId}/settings`,
     playerSettingsPath: (playerIdx: PLAYER_IDX) =>
       `/game/${gameId}/player/${playerIdx}/settings`,
+    totalsPath: () =>
+      `/game/${gameId}/totals`,
   }
 }

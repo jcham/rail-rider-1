@@ -1,5 +1,31 @@
 import type { Game, PLAYER_IDX, RAILROAD_IDX, ROUND_IDX } from "./game.types"
 
+export function calculateScoresOverRounds(game: Game): Record<PLAYER_IDX, number>[] {
+  return game.rounds.map((_, roundIdx) => calculatePlayerScores(game, roundIdx, 0))
+}
+
+export function calculateRidesOverRounds(game: Game): Record<RAILROAD_IDX, number>[] {
+  const result: Record<RAILROAD_IDX, number>[] = []
+  const cumulative: Record<RAILROAD_IDX, number> = {}
+
+  for (let r = 0; r < game.rounds.length; r++) {
+    const round = game.rounds[r]
+    if (round) {
+      for (const t in round.turns) {
+        const turn = round.turns[parseInt(t)]
+        if (turn?.rides) {
+          for (const ri in turn.rides) {
+            const railroadIdx = parseInt(ri)
+            cumulative[railroadIdx] = (cumulative[railroadIdx] || 0) + (turn.rides[railroadIdx] || 0)
+          }
+        }
+      }
+    }
+    result.push({ ...cumulative })
+  }
+  return result
+}
+
 export function calculatePlayerShares(game: Game, roundIdx: ROUND_IDX): Record<PLAYER_IDX, Record<RAILROAD_IDX, number>> {
   const shares: Record<PLAYER_IDX, Record<RAILROAD_IDX, number>> = {}
 
