@@ -185,11 +185,9 @@ test.describe('Score Display', () => {
     await page.goto(`/game/${GAME_ID}/round/1/player/0`)
     await page.waitForSelector('[data-testid="player-list"]')
 
-    // Round 1 cumulative scores: P0=49, P1=160, P2=66
-    // Round 0 scores: P0=12, P1=117, P2=17
-    // Deltas: P0=+37, P1=+43, P2=+49
+    // Display shows previous score + delta: P0=$12 (+$37), P1=$117 (+$43), P2=$17 (+$49)
     const p0Score = page.locator('[data-testid="player-row-0"] .player-score')
-    await expect(p0Score).toContainText('$49')
+    await expect(p0Score).toContainText('$12')
     await expect(p0Score).toContainText('+$37')
   })
 })
