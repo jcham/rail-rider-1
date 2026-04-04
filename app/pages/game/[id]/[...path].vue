@@ -2,6 +2,35 @@
 import { calculatePlayerShares, calculatePlayerScores } from '~/lib/game.lib'
 import type { PLAYER_IDX, ROUND_IDX, RAILROAD_IDX, Bonus } from '~/lib/game.types'
 
+definePageMeta({
+  middleware: [
+    function (to) {
+      const gameId = to.params.id as string
+      const pathSegments = ((to.params.path as string[]) || [])
+
+      // Only redirect for round views (not totals, settings, or player-settings)
+      const isTotals = pathSegments[0] === 'totals'
+      const isSettings = pathSegments[0] === 'settings'
+      const isPlayerSettings = pathSegments[0] === 'player' && pathSegments[2] === 'settings'
+      const isRound = pathSegments[0] === 'round'
+
+      if (isTotals || isSettings || isPlayerSettings) return
+
+      let roundIdx = 0
+      let playerIdx = 0
+      if (isRound) {
+        roundIdx = parseInt(pathSegments[1] || '0', 10)
+        playerIdx = pathSegments[2] === 'player' ? parseInt(pathSegments[3] || '0', 10) : 0
+      }
+
+      const canonicalPath = `/game/${gameId}/round/${roundIdx}/player/${playerIdx}`
+      if (to.path !== canonicalPath) {
+        return navigateTo(canonicalPath, { replace: true })
+      }
+    },
+  ],
+})
+
 const route = useRoute()
 const gameId = route.params.id as string
 const pathSegments = ((route.params.path as string[]) || [])
@@ -37,11 +66,6 @@ if (modal) {
   } catch {}
 } else if (view !== 'totals') {
   localStorage.setItem(LAST_KEY, JSON.stringify({ roundIdx, playerIdx }))
-  // Redirect to canonical URL if needed
-  const canonicalPath = `/game/${gameId}/round/${roundIdx}/player/${playerIdx}`
-  if (route.path !== canonicalPath) {
-    await navigateTo(canonicalPath, { replace: true })
-  }
 }
 
 // --- Game state ---
