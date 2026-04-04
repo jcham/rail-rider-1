@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { Game, Player, PlayerColor } from '~/lib/game.types'
-
-const ALL_COLORS: PlayerColor[] = ['pink', 'purple', 'blue', 'green', 'white']
+import type { Game } from '~/lib/game.types'
+import { setPlayerCount } from '~/lib/game.lib'
 
 const props = defineProps<{
   game: Game
@@ -16,38 +15,8 @@ function setDraftCount(event: Event) {
   draftCount.value = parseInt((event.target as HTMLInputElement).value, 10)
 }
 
-function applyPlayerCount(game: Game, target: number) {
-  const current = game.players.length
-  if (target === current) return
-
-  if (target > current) {
-    for (let i = current; i < target; i++) {
-      const usedColors = game.players.map(p => p.color)
-      const nextColor = ALL_COLORS.find(c => !usedColors.includes(c)) || ALL_COLORS[i % ALL_COLORS.length]!
-      game.players.push({ color: nextColor })
-    }
-  } else {
-    for (let i = current; i > target; i--) {
-      const unnamedIdx = game.players.findIndex(p => !p.name)
-      const removeIdx = unnamedIdx !== -1 ? unnamedIdx : game.players.length - 1
-      game.players.splice(removeIdx, 1)
-
-      for (const round of game.rounds) {
-        const newTurns: typeof round.turns = {}
-        for (const key in round.turns) {
-          let idx = parseInt(key)
-          if (idx === removeIdx) continue
-          if (idx > removeIdx) idx--
-          newTurns[idx] = round.turns[parseInt(key)]!
-        }
-        round.turns = newTurns
-      }
-    }
-  }
-}
-
 function save() {
-  applyPlayerCount(props.game, draftCount.value)
+  setPlayerCount(props.game, draftCount.value)
   router.back()
 }
 
