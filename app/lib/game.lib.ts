@@ -1,4 +1,36 @@
-import type { Game, PLAYER_IDX, RAILROAD_IDX, ROUND_IDX } from "./game.types"
+import type { Game, PLAYER_IDX, PlayerColor, RAILROAD_IDX, ROUND_IDX } from "./game.types"
+
+const ALL_PLAYER_COLORS: PlayerColor[] = ['pink', 'purple', 'blue', 'green', 'white']
+
+export function setPlayerCount(game: Game, target: number) {
+  const current = game.players.length
+  if (target === current) return
+
+  if (target > current) {
+    for (let i = current; i < target; i++) {
+      const usedColors = game.players.map(p => p.color)
+      const nextColor = ALL_PLAYER_COLORS.find(c => !usedColors.includes(c)) || ALL_PLAYER_COLORS[i % ALL_PLAYER_COLORS.length]!
+      game.players.push({ color: nextColor })
+    }
+  } else {
+    for (let i = current; i > target; i--) {
+      const unnamedIdx = game.players.findIndex(p => !p.name)
+      const removeIdx = unnamedIdx !== -1 ? unnamedIdx : game.players.length - 1
+      game.players.splice(removeIdx, 1)
+
+      for (const round of game.rounds) {
+        const newTurns: typeof round.turns = {}
+        for (const key in round.turns) {
+          let idx = parseInt(key)
+          if (idx === removeIdx) continue
+          if (idx > removeIdx) idx--
+          newTurns[idx] = round.turns[parseInt(key)]!
+        }
+        round.turns = newTurns
+      }
+    }
+  }
+}
 
 export function calculateScoresOverRounds(game: Game): Record<PLAYER_IDX, number>[] {
   return game.rounds.map((_, roundIdx) => calculatePlayerScores(game, roundIdx, 0))
