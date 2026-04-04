@@ -52,15 +52,26 @@ export type PlayerColor = z.infer<typeof zPlayerColor>
 export type Player = z.infer<typeof zPlayer>
 export type RailroadColor = z.infer<typeof zRailroadColor>
 export type Railroad = z.infer<typeof zRailroad>
+export type Bonus = z.infer<typeof zBonus>
 export type RideCounts = z.infer<typeof zRideCounts>
 export type Round = z.infer<typeof zRound>
 export type Game = z.infer<typeof zGame>
 
-const Railroads = [
+export const Railroads = [
   { color: 'crimson' },
   { color: 'cyan' },
   { color: 'orange' },
   { color: 'yellow' },
   { color: 'magenta' },
   { color: 'black' },
+] as const
+
+export const AVAILABLE_BONUSES: readonly Bonus[] = [
+  { title: '$2 Chicago', score: 2 },
+  { title: '$5 Denver', score: 5 },
+  { title: '$5 Dallas', score: 5 },
+  { title: '$5 Minneapolis', score: 5 },
+  { title: '$5 Kansas City', score: 5 },
+  { title: '$8 Transcontinental E ↔ W', score: 8 },
+  { title: '$12 Transcontinental E ↔ W (city link)', score: 12 },
 ] as const
