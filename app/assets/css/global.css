@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Board palette */
+  --board-bg: #D4C5A9;
+  --board-bg-dark: #B8A88A;
+  --board-brown: #5C4033;
+  --board-brown-light: #7A5C4F;
+  --board-tan: #E8DCCA;
+  --board-cream: #F0E8D8;
+
+  /* Text */
+  --text-dark: #2C1810;
+  --text-mid: #5C4033;
+  --text-light: #8B7355;
+  --text-on-dark: #E8DCCA;
+
+  /* Score delta */
+  --score-positive: #16A34A;
+
+  /* Player colors */
+  --player-pink: #F4A0B6;
+  --player-purple: #8B2252;
+  --player-blue: #1A8FC4;
+  --player-green: #6BCB3C;
+  --player-white: #F0EDE8;
+
+  /* Railroad colors */
+  --rr-crimson: #CC2222;
+  --rr-cyan: #2E78C2;
+  --rr-orange: #E87A20;
+  --rr-yellow: #E8C820;
+  --rr-magenta: #7B2D8E;
+  --rr-black: #2C2C2C;
+
+  /* Spacing */
+  --space-xs: 6px;
+  --space-sm: 12px;
+  --space-md: 24px;
+  --space-lg: 36px;
+  --space-xl: 48px;
+
+  /* Font */
+  --font-family: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+}
+
+html, body {
+  font-family: var(--font-family);
+  background: var(--board-bg);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Parchment grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+button {
+  font-family: var(--font-family);
+  cursor: pointer;
+}
+
+input {
+  font-family: var(--font-family);
+}
