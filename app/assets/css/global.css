@@ -27,19 +27,19 @@
   --score-positive: #16A34A;
 
   /* Player colors */
-  --player-pink: #E91E8C;
-  --player-purple: #7B2FBE;
-  --player-blue: #2563EB;
-  --player-green: #16A34A;
-  --player-white: #D4D4D8;
+  --player-pink: #F4A0B6;
+  --player-purple: #8B2252;
+  --player-blue: #1A8FC4;
+  --player-green: #6BCB3C;
+  --player-white: #F0EDE8;
 
   /* Railroad colors */
-  --rr-crimson: #DC143C;
-  --rr-cyan: #0891B2;
-  --rr-orange: #EA580C;
-  --rr-yellow: #CA8A04;
-  --rr-magenta: #C026D3;
-  --rr-black: #4A4540;
+  --rr-crimson: #CC2222;
+  --rr-cyan: #2E78C2;
+  --rr-orange: #E87A20;
+  --rr-yellow: #E8C820;
+  --rr-magenta: #7B2D8E;
+  --rr-black: #2C2C2C;
 
   /* Spacing */
   --space-xs: 6px;
