@@ -19,6 +19,21 @@ function setRideValue(idx: RAILROAD_IDX, event: Event) {
   const value = parseInt((event.target as HTMLInputElement).value, 10)
   emit('updateRide', idx, value)
 }
+
+const TRAIN_OUTLINE = '#8B7355'
+const TRAIN_OUTLINE_WIDTH = 8
+
+function trainThumbSvg(color: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 600 260" width="72" height="48"><path d="M 235 120 A 5 5 0 0 1 240 120 L 295 120 A 5 5 0 0 1 300 125 L 290 145 L 290 170 A 10 10 0 0 0 300 180 L 340 180 A 10 10 0 0 0 350 170 A 40 40 0 0 1 430 170 A 10 10 0 0 0 440 180 L 460 180 A 5 5 0 0 0 465 175 L 465 160 A 10 10 0 0 1 475 150 L 495 150 A 10 10 0 0 1 505 160 L 505 175 A 5 5 0 0 0 510 180 L 530 180 A 10 10 0 0 0 540 170 L 540 140 A 10 10 0 0 1 550 130 L 650 130 A 10 10 0 0 1 660 140 L 660 160 A 5 5 0 0 0 665 165 A 55 55 0 0 0 665 265 A 5 5 0 0 0 660 270 L 655 285 A 5 5 0 0 0 658 292 L 680 310 A 5 5 0 0 1 678 318 L 645 315 A 10 10 0 0 0 635 320 A 65 65 0 0 1 525 320 A 25 25 0 0 0 485 320 A 65 65 0 0 1 375 320 A 20 20 0 0 0 345 325 A 40 40 0 0 1 275 325 A 20 20 0 0 0 245 325 A 40 40 0 0 1 175 325 A 10 10 0 0 0 165 315 L 155 315 A 8 8 0 0 1 139 315 L 125 315 A 5 5 0 0 1 120 310 L 120 255 A 5 5 0 0 1 125 250 L 145 250 A 15 15 0 0 0 160 265 A 15 15 0 0 0 175 250 L 190 250 C 205 250 210 230 215 200 A 10 10 0 0 1 220 190 L 230 190 A 5 5 0 0 0 235 185 L 235 145 L 225 125 A 5 5 0 0 1 230 120 Z" fill="${color}" stroke="${TRAIN_OUTLINE}" stroke-width="${TRAIN_OUTLINE_WIDTH}" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`
+}
+
+function sliderStyle(color: string) {
+  return {
+    '--rr-color': color,
+    '--train-thumb': trainThumbSvg(color),
+  }
+}
 </script>
 
 <template>
@@ -36,7 +51,7 @@ function setRideValue(idx: RAILROAD_IDX, event: Event) {
             min="0"
             max="25"
             :value="getRideValue(idx)"
-            :style="{ '--rr-color': RAILROAD_CSS_COLORS[rr.color] }"
+            :style="sliderStyle(RAILROAD_CSS_COLORS[rr.color])"
             :data-testid="`ride-slider-${idx}`"
             class="vertical-slider"
             @input="setRideValue(idx, $event)"
@@ -120,26 +135,24 @@ function setRideValue(idx: RAILROAD_IDX, event: Event) {
   border-radius: 3px;
 }
 
-/* Thumb styling — 2x bigger */
+/* Thumb styling — train SVG */
 .vertical-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--rr-color, var(--board-brown));
-  border: 2px solid white;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  width: 72px;
+  height: 48px;
+  border: none;
+  border-radius: 0;
+  background: var(--train-thumb) no-repeat center / contain;
   cursor: grab;
-  margin-left: -13px;
+  margin-left: -33px;
 }
 
 .vertical-slider::-moz-range-thumb {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--rr-color, var(--board-brown));
-  border: 2px solid white;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  width: 72px;
+  height: 48px;
+  border: none;
+  border-radius: 0;
+  background: var(--train-thumb) no-repeat center / contain;
   cursor: grab;
 }
 
