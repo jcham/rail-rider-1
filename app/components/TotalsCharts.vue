@@ -129,4 +129,22 @@ const chartOptions = {
   padding: var(--space-md);
   border: 1px solid var(--board-brown-light);
 }
+
+@media (max-width: 768px) {
+  .totals-charts {
+    padding: var(--space-xs);
+    gap: var(--space-sm);
+  }
+
+  .chart-section h2 {
+    font-size: 1rem;
+    margin-bottom: var(--space-xs);
+  }
+
+  .chart-container {
+    height: calc(50vh - 60px);
+    padding: var(--space-xs);
+    border-radius: 8px;
+  }
+}
 </style>

@@ -6,9 +6,12 @@ const props = defineProps<{
   startedAt: Date
 }>()
 
+const isMobile = useIsMobile()
 const nav = useGameNavigation(props.gameId)
 
-function handleNewGame() {
+function handleNewGame(e: Event) {
+  (e.target as HTMLElement)?.blur()
+  if (!confirm('Start a new game?')) return
   const id = generateGameId()
   const game = createNewGame()
   localStorage.setItem(`railrider:game:${id}`, JSON.stringify(game))
@@ -26,16 +29,30 @@ const formattedDate = computed(() => {
 
 <template>
   <header class="game-header">
-    <div class="header-left">
-      <h1 class="title">RIDE THE RAILS</h1>
-      <span class="subtitle">Game started on {{ formattedDate }}</span>
-    </div>
-    <div class="header-right">
-      <button class="btn btn-new" @click="handleNewGame">NEW GAME</button>
-      <button class="btn btn-icon" @click="navigateTo(nav.gameSettingsPath())" aria-label="Game settings">
+    <!-- Mobile layout -->
+    <template v-if="isMobile">
+      <button class="btn btn-icon mobile-settings" @click="navigateTo(nav.gameSettingsPath())" aria-label="Game settings">
         ⚙
       </button>
-    </div>
+      <h1 class="title mobile-title">RIDE THE RAILS</h1>
+      <button class="btn btn-icon mobile-new" @click="handleNewGame" aria-label="New game">
+        +
+      </button>
+    </template>
+
+    <!-- Desktop layout -->
+    <template v-else>
+      <div class="header-left">
+        <h1 class="title">RIDE THE RAILS</h1>
+        <span class="subtitle">Game started on {{ formattedDate }}</span>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-new" @click="handleNewGame">NEW GAME</button>
+        <button class="btn btn-icon" @click="navigateTo(nav.gameSettingsPath())" aria-label="Game settings">
+          ⚙
+        </button>
+      </div>
+    </template>
   </header>
 </template>
 
@@ -55,6 +72,12 @@ const formattedDate = computed(() => {
   letter-spacing: 0.15em;
   color: var(--board-cream);
   text-transform: uppercase;
+}
+
+.mobile-title {
+  font-size: 1.2rem;
+  text-align: center;
+  flex: 1;
 }
 
 .subtitle {
@@ -84,9 +107,11 @@ const formattedDate = computed(() => {
   transition: background 0.15s, color 0.15s;
 }
 
-.btn:hover {
-  background: var(--board-cream);
-  color: var(--board-brown);
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--board-cream);
+    color: var(--board-brown);
+  }
 }
 
 .btn-icon {
@@ -98,7 +123,27 @@ const formattedDate = computed(() => {
   opacity: 0.8;
 }
 
-.btn-icon:hover {
-  opacity: 1;
+@media (hover: hover) {
+  .btn-icon:hover {
+    opacity: 1;
+  }
+}
+
+.mobile-settings {
+  font-size: 1.3rem;
+  width: 36px;
+}
+
+.mobile-new {
+  font-size: 1.6rem;
+  font-weight: 300;
+  width: 36px;
+}
+
+@media (max-width: 768px) {
+  .game-header {
+    padding: var(--space-sm) var(--space-sm);
+    border-radius: 0;
+  }
 }
 </style>
