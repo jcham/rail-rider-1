@@ -2,6 +2,8 @@
 import { calculatePlayerShares, calculatePlayerScores } from '~/lib/game.lib'
 import type { PLAYER_IDX, ROUND_IDX, RAILROAD_IDX, Bonus } from '~/lib/game.types'
 
+const isMobile = useIsMobile()
+
 definePageMeta({
   middleware: [
     function (to) {
@@ -164,6 +166,30 @@ function handleUpdateBonuses(pIdx: PLAYER_IDX, bonuses: Bonus[]) {
 
     <TotalsCharts v-if="view === 'totals'" :game="game" />
 
+    <!-- Mobile layout -->
+    <template v-else-if="isMobile">
+      <MobilePlayerPager
+        :game="game"
+        :round-idx="roundIdx"
+        :current-player-idx="playerIdx"
+        :game-id="gameId"
+        :player-order="playerOrder"
+        :scores="scores"
+        :previous-scores="previousScores"
+        :shares-before-round="sharesBeforeRound"
+        @buy="handleBuy"
+        @update-bonuses="handleUpdateBonuses"
+      />
+      <main class="game-main mobile">
+        <RideSliders
+          :rides="currentRides"
+          :railroads="game.railroads"
+          @update-ride="handleUpdateRide"
+        />
+      </main>
+    </template>
+
+    <!-- Desktop layout -->
     <div v-else class="game-body">
       <PlayerList
         :game="game"
@@ -207,6 +233,7 @@ function handleUpdateBonuses(pIdx: PLAYER_IDX, bonuses: Bonus[]) {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   background: var(--board-bg);
 }
 
@@ -226,6 +253,12 @@ function handleUpdateBonuses(pIdx: PLAYER_IDX, bonuses: Bonus[]) {
   flex-direction: column;
   border-top: 3px solid var(--board-brown-light);
   border-left: 3px solid var(--board-brown-light);
+}
+
+.game-main.mobile {
+  flex: 1;
+  border-left: none;
+  overflow: hidden;
 }
 
 .not-found,

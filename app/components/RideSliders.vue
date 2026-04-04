@@ -44,7 +44,7 @@ function sliderStyle(color: string) {
         :key="idx"
         class="slider-column"
       >
-        <span class="slider-value">{{ getRideValue(idx) }}</span>
+        <span class="slider-value top">{{ getRideValue(idx) }}</span>
         <div class="slider-track">
           <input
             type="range"
@@ -118,6 +118,7 @@ function sliderStyle(color: string) {
   height: 100%;
   background: transparent;
   cursor: pointer;
+  touch-action: none;
 }
 
 /* Track styling */
@@ -162,5 +163,34 @@ function sliderStyle(color: string) {
 
 .vertical-slider:active::-moz-range-thumb {
   cursor: grabbing;
+}
+
+@media (max-width: 768px) {
+  .ride-sliders {
+    padding: var(--space-sm);
+  }
+
+  .slider-value.bottom {
+    display: none;
+  }
+
+  .slider-track {
+    min-height: 120px;
+  }
+
+  .vertical-slider {
+    width: 36px;
+  }
+
+  .vertical-slider::-webkit-slider-thumb {
+    width: 48px;
+    height: 32px;
+    margin-left: -21px;
+  }
+
+  .vertical-slider::-moz-range-thumb {
+    width: 48px;
+    height: 32px;
+  }
 }
 </style>

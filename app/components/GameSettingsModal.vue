@@ -8,6 +8,14 @@ const props = defineProps<{
 
 const router = useRouter()
 
+const formattedStartDate = computed(() => {
+  const d = new Date(props.game.started_at)
+  return d.toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric',
+    hour: 'numeric', minute: '2-digit',
+  })
+})
+
 // Local draft state — not applied until Save
 const draftCount = ref(props.game.players.length)
 
@@ -28,6 +36,8 @@ function cancel() {
 <template>
   <ModalOverlay>
     <h2 class="modal-title">Game Settings</h2>
+
+    <div class="started-info">Started {{ formattedStartDate }}</div>
 
     <div class="field">
       <label class="field-label">Players</label>
@@ -57,9 +67,15 @@ function cancel() {
   font-weight: 700;
   font-size: 1.2rem;
   color: var(--text-dark);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-xs);
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+.started-info {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: var(--space-lg);
 }
 
 .field {

@@ -10,6 +10,7 @@ const emit = defineEmits<{
   update: [bonuses: Bonus[]]
 }>()
 
+const isMobile = useIsMobile()
 const isOpen = ref(false)
 const triggerRef = ref<HTMLElement | null>(null)
 const dropdownStyle = ref({ top: '0px', left: '0px' })
@@ -47,7 +48,7 @@ function openDropdown() {
 
 function handleClickOutside(e: MouseEvent) {
   const target = e.target as HTMLElement
-  if (target.closest('.bonus-select') || target.closest('.bonus-dropdown-portal')) return
+  if (target.closest('.bonus-select') || target.closest('.bonus-dropdown-portal') || target.closest('.bonus-modal-content')) return
   isOpen.value = false
 }
 
@@ -64,8 +65,30 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside))
       <span class="chevron" :class="{ open: isOpen }">▾</span>
     </button>
     <Teleport to="body">
+      <!-- Mobile: centered modal overlay -->
+      <div v-if="isOpen && isMobile" class="bonus-modal-overlay" @click.self="isOpen = false">
+        <div class="bonus-modal-content">
+          <h3 class="bonus-modal-title">Bonuses</h3>
+          <label
+            v-for="bonus in AVAILABLE_BONUSES"
+            :key="bonus.title"
+            class="bonus-option"
+            :class="{ selected: isSelected(bonus) }"
+          >
+            <input
+              type="checkbox"
+              :checked="isSelected(bonus)"
+              @change="toggle(bonus)"
+            />
+            <span class="bonus-title">{{ bonus.title }}</span>
+          </label>
+          <button class="bonus-modal-done" @click="isOpen = false">Done</button>
+        </div>
+      </div>
+
+      <!-- Desktop: positioned dropdown -->
       <div
-        v-if="isOpen"
+        v-if="isOpen && !isMobile"
         class="bonus-dropdown-portal"
         :style="dropdownStyle"
       >
@@ -171,5 +194,78 @@ onUnmounted(() => document.removeEventListener('click', handleClickOutside))
 
 .bonus-dropdown-portal .bonus-title {
   flex: 1;
+}
+
+/* Mobile modal */
+.bonus-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bonus-modal-content {
+  background: var(--board-cream);
+  border: 2px solid var(--board-brown-light);
+  border-radius: 12px;
+  padding: var(--space-md);
+  width: 85%;
+  max-width: 340px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.bonus-modal-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.bonus-modal-content .bonus-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: var(--font-family);
+  color: var(--text-dark);
+}
+
+.bonus-modal-content .bonus-option.selected {
+  font-weight: 600;
+}
+
+.bonus-modal-content .bonus-option input[type="checkbox"] {
+  accent-color: var(--board-brown);
+}
+
+.bonus-modal-content .bonus-title {
+  flex: 1;
+}
+
+.bonus-modal-done {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-md);
+  padding: var(--space-sm);
+  background: var(--board-brown);
+  color: var(--text-on-dark);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.bonus-modal-done:hover {
+  background: var(--board-brown-light);
 }
 </style>
